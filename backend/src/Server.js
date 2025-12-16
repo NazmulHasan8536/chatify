@@ -1,4 +1,4 @@
-require("dotenv").config(); // MUST be first line
+const ENV = require("./lib/env.js");
 
 const express = require("express");
 const connectDB = require("./config/db");
@@ -14,5 +14,5 @@ app.get("/", (req, res) => {
 
 app.use(express.json());
 app.use("/api", CentralRoutes);
-const PORT = process.env.PORT || 5000;
+const PORT = ENV.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
